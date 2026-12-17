@@ -1,5 +1,7 @@
-export { createDoclight } from "./create-doclight"
-export type { CreateDoclightConfig } from "./create-doclight"
+export { createPromptSurface } from "./create-promptsurface"
+export type { CreatePromptSurfaceConfig } from "./create-promptsurface"
 export { HttpTransport } from "./transport"
 export type { HttpTransportOptions } from "./transport"
-export * from "@doclight/core"
+export * from "@promptsurface/core"
+// Deprecated pre-rename names (Doclight). See ./legacy.ts.
+export * from "./legacy"

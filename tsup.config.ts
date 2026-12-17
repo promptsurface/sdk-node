@@ -15,6 +15,6 @@ export default defineConfig({
     return { js: format === "esm" ? ".mjs" : ".cjs" }
   },
   define: {
-    __DOCLIGHT_NODE_VERSION__: JSON.stringify(pkg.version),
+    __PROMPTSURFACE_NODE_VERSION__: JSON.stringify(pkg.version),
   },
 })

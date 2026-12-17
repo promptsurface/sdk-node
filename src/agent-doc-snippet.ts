@@ -1,11 +1,11 @@
-import { createDoclight } from "@doclight/node"
+import { createPromptSurface } from "@promptsurface/node"
 
-const client = createDoclight({
-  apiKey: process.env.DOCLIGHT_API_KEY!,
-  projectId: process.env.DOCLIGHT_PROJECT_ID!,
+const client = createPromptSurface({
+  apiKey: process.env.PROMPTSURFACE_API_KEY!,
+  projectId: process.env.PROMPTSURFACE_PROJECT_ID!,
 })
 
-const sessionId = client.startSession("verify doclight install")
+const sessionId = client.startSession("verify promptsurface install")
 client.trackToolCall({
   sessionId,
   toolName: "verify",

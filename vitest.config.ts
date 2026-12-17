@@ -13,10 +13,10 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      "@doclight/node": join(srcDir, "src/index.ts"),
+      "@promptsurface/node": join(srcDir, "src/index.ts"),
     },
   },
   define: {
-    __DOCLIGHT_NODE_VERSION__: JSON.stringify("0.0.0"),
+    __PROMPTSURFACE_NODE_VERSION__: JSON.stringify("0.0.0"),
   },
 })
