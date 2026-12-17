@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { createDoclight } from "./create-doclight"
+import { createPromptSurface } from "./create-promptsurface"
 // Integration tests use MockIngestServer (ephemeral port), not the Python service at :8787.
 import { MockIngestServer } from "./test/mock-ingest-server"
 
@@ -22,13 +22,13 @@ function baseConfig(endpoint: string) {
   } as const
 }
 
-function trackThree(client: ReturnType<typeof createDoclight>): void {
+function trackThree(client: ReturnType<typeof createPromptSurface>): void {
   for (let i = 0; i < 3; i++) {
     client.track("session_started", { sessionId: SESSION, goal: `event-${i}` })
   }
 }
 
-describe("createDoclight integration", () => {
+describe("createPromptSurface integration", () => {
   let server: MockIngestServer
   const uncaught: unknown[] = []
   const unhandled: unknown[] = []
@@ -54,17 +54,18 @@ describe("createDoclight integration", () => {
     })
     await server.start()
 
-    const client = createDoclight(baseConfig(server.baseUrl))
+    const client = createPromptSurface(baseConfig(server.baseUrl))
     trackThree(client)
     await client.flush()
 
     expect(server.requestCount).toBe(1)
     const req = server.requests[0]!
     expect(req.headers.authorization).toBe(`Bearer ${API_KEY}`)
-    expect(req.headers["x-doclight-sdk"]).toBe("@doclight/node/0.0.0")
+    expect(req.headers["x-promptsurface-sdk"]).toBe("@promptsurface/node/0.0.0")
+    expect(req.headers["user-agent"]).toBe("PromptSurface-SDK/0.0.0")
     expect(req.batch).toBeDefined()
     expect(req.batch!.projectId).toBe(PROJECT_ID)
-    expect(req.batch!.sdk.name).toBe("@doclight/node")
+    expect(req.batch!.sdk.name).toBe("@promptsurface/node")
     expect(req.batch!.events).toHaveLength(3)
     expect(client.getStats().sent).toBe(3)
 
@@ -80,7 +81,7 @@ describe("createDoclight integration", () => {
     })
     await server.start()
 
-    const client = createDoclight(baseConfig(server.baseUrl))
+    const client = createPromptSurface(baseConfig(server.baseUrl))
     trackThree(client)
 
     await client.flush()
@@ -105,7 +106,7 @@ describe("createDoclight integration", () => {
     })
     await server.start()
 
-    const client = createDoclight(baseConfig(server.baseUrl))
+    const client = createPromptSurface(baseConfig(server.baseUrl))
     trackThree(client)
     await client.flush()
 
@@ -126,7 +127,7 @@ describe("createDoclight integration", () => {
     })
     await server.start()
 
-    const client = createDoclight({
+    const client = createPromptSurface({
       ...baseConfig(server.baseUrl),
       transport: {
         batchSize: 500,
@@ -154,7 +155,7 @@ describe("createDoclight integration", () => {
     })
     await server.start()
 
-    const client = createDoclight(baseConfig(server.baseUrl))
+    const client = createPromptSurface(baseConfig(server.baseUrl))
     trackThree(client)
     await client.shutdown()
 
@@ -175,7 +176,7 @@ describe("createDoclight integration", () => {
     const deadEndpoint = server.baseUrl
     await server.stop()
 
-    const client = createDoclight(baseConfig(deadEndpoint))
+    const client = createPromptSurface(baseConfig(deadEndpoint))
     trackThree(client)
 
     await expect(client.flush()).resolves.toBeUndefined()

@@ -5,7 +5,7 @@
   "bump-minor-pre-major": true,
   "packages": {
     ".": {
-      "package-name": "@doclight/node",
+      "package-name": "@promptsurface/node",
       "changelog-path": "CHANGELOG.md"
     }
   }

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, type MockInstance, vi } from "vitest"
-import type { Doclight } from "@doclight/core"
+import type { PromptSurface } from "@promptsurface/core"
 
 type ProcessListener = (...args: unknown[]) => void
 
@@ -33,9 +33,9 @@ describe("lifecycle hooks", () => {
     return import("./lifecycle")
   }
 
-  function mockClient(): Doclight & { shutdown: ReturnType<typeof vi.fn> } {
+  function mockClient(): PromptSurface & { shutdown: ReturnType<typeof vi.fn> } {
     const shutdown = vi.fn().mockResolvedValue(undefined)
-    return { shutdown } as unknown as Doclight & {
+    return { shutdown } as unknown as PromptSurface & {
       shutdown: ReturnType<typeof vi.fn>
     }
   }

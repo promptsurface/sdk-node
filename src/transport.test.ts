@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from "vitest"
-import type { IngestBatchRequest } from "@doclight/core"
+import type { IngestBatchRequest } from "@promptsurface/core"
 import { HttpTransport, MAX_RETRY_AFTER_MS, parseRetryAfterMs } from "./transport"
 
 const batch = {
   schemaVersion: "1",
   projectId: "p",
-  sdk: { name: "@doclight/node", version: "0" },
+  sdk: { name: "@promptsurface/node", version: "0" },
   events: [],
 } as IngestBatchRequest
 

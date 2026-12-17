@@ -25,8 +25,8 @@ function extractTsBlock(markdown: string): string {
 
 describe("agent doc snippet", () => {
   it("compiles and runs the agent-doc-snippet module", async () => {
-    process.env.DOCLIGHT_API_KEY = "dl_snippet_test"
-    process.env.DOCLIGHT_PROJECT_ID = "proj_snippet_test"
+    process.env.PROMPTSURFACE_API_KEY = "dl_snippet_test"
+    process.env.PROMPTSURFACE_PROJECT_ID = "proj_snippet_test"
 
     vi.stubGlobal(
       "fetch",

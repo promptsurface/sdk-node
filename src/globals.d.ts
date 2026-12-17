@@ -1,1 +1,1 @@
-declare const __DOCLIGHT_NODE_VERSION__: string
+declare const __PROMPTSURFACE_NODE_VERSION__: string

@@ -9,7 +9,7 @@ import {
   ingestBatchRequestSchema,
   INGEST_BATCH_PATH,
   type IngestBatchRequest,
-} from "@doclight/core"
+} from "@promptsurface/core"
 
 export type MockIngestMode =
   | "success"

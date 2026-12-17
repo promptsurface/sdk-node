@@ -4,7 +4,7 @@ import {
   type IngestBatchRequest,
   type Transport,
   type TransportResult,
-} from "@doclight/core"
+} from "@promptsurface/core"
 
 export interface HttpTransportOptions {
   apiKey: string
@@ -51,7 +51,8 @@ export class HttpTransport implements Transport {
         headers: {
           authorization: `Bearer ${this.apiKey}`,
           "content-type": "application/json",
-          "x-doclight-sdk": `@doclight/node/${__DOCLIGHT_NODE_VERSION__}`,
+          "x-promptsurface-sdk": `@promptsurface/node/${__PROMPTSURFACE_NODE_VERSION__}`,
+          "user-agent": `PromptSurface-SDK/${__PROMPTSURFACE_NODE_VERSION__}`,
         },
         body: JSON.stringify(batch),
         signal: controller.signal,

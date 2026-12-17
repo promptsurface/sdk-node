@@ -1,13 +1,13 @@
-import type { Doclight } from "@doclight/core"
+import type { PromptSurface } from "@promptsurface/core"
 
-const clients = new Set<Doclight>()
+const clients = new Set<PromptSurface>()
 let hooksInstalled = false
 
 async function shutdownAll(): Promise<void> {
   await Promise.all([...clients].map((client) => client.shutdown()))
 }
 
-export function registerClient(client: Doclight): void {
+export function registerClient(client: PromptSurface): void {
   clients.add(client)
 }
 
