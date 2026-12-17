@@ -1,29 +1,33 @@
-# @doclight/node
+# @promptsurface/node
 
-Node.js HTTP transport and process lifecycle integration for Doclight. Depends on `@doclight/core` for schemas, client, queue, and flusher.
+> **Renamed to `@promptsurface/node`.** This package was published as `@doclight/node`; `@doclight/node` is deprecated and gets no new releases.
+> Replace `@doclight/node` with `@promptsurface/node` in `package.json` and in your imports. Use createPromptSurface in place of createDoclight.
+> Keys that start with `aeok_` keep working; new keys start with `ps_`.
+
+Node.js HTTP transport and process lifecycle integration for PromptSurface. Depends on `@promptsurface/core` for schemas, client, queue, and flusher.
 
 ## Install
 
 ```bash
-npm install @doclight/node
+npm install @promptsurface/node
 ```
 
 ## Environment variables
 
 | Variable | Required | Description |
 | --- | --- | --- |
-| `DOCLIGHT_API_KEY` | yes | API key from the doclight.app dashboard |
-| `DOCLIGHT_PROJECT_ID` | yes | Project ID from the doclight.app dashboard |
-| `DOCLIGHT_ENDPOINT` | no | Override ingest endpoint (default: `https://ingest.doclight.app`) |
+| `PROMPTSURFACE_API_KEY` | yes | API key from the promptsurface.com dashboard |
+| `PROMPTSURFACE_PROJECT_ID` | yes | Project ID from the promptsurface.com dashboard |
+| `PROMPTSURFACE_ENDPOINT` | no | Override ingest endpoint (default: `https://ingest.promptsurface.com`) |
 
 ## Quickstart
 
 ```ts
-import { createDoclight } from "@doclight/node"
+import { createPromptSurface } from "@promptsurface/node"
 
-const client = createDoclight({
-  apiKey: process.env.DOCLIGHT_API_KEY!,
-  projectId: process.env.DOCLIGHT_PROJECT_ID!,
+const client = createPromptSurface({
+  apiKey: process.env.PROMPTSURFACE_API_KEY!,
+  projectId: process.env.PROMPTSURFACE_PROJECT_ID!,
 })
 
 const sessionId = client.startSession("checkout fix")
@@ -34,7 +38,7 @@ await client.shutdown()
 console.log("sent:", client.getStats().sent) // verify >= 1
 ```
 
-`createDoclight()` wires `HttpTransport`, sets `sdk` to `@doclight/node/<version>`, and registers process lifecycle hooks by default.
+`createPromptSurface()` wires `HttpTransport`, sets `sdk` to `@promptsurface/node/<version>`, and registers process lifecycle hooks by default.
 
 ## What is tracked / what is never tracked
 
@@ -50,13 +54,13 @@ console.log("sent:", client.getStats().sent) // verify >= 1
 
 `POST {endpoint}/v1/events/batch` with JSON `IngestBatchRequest` body.
 
-Production endpoint: `https://ingest.doclight.app`. For local development against the Python ingest service in `apps/api`, use `http://localhost:8787`.
+Production endpoint: `https://ingest.promptsurface.com`. For local development against the Python ingest service in `apps/api`, use `http://localhost:8787`.
 
 Headers:
 
 - `Authorization: Bearer <apiKey>`
 - `Content-Type: application/json`
-- `x-doclight-sdk: @doclight/node/<version>`
+- `x-promptsurface-sdk: @promptsurface/node/<version>`
 
 ### Retryable status mapping
 
@@ -74,14 +78,14 @@ Non-retryable 4xx means the payload or credentials will not fix themselves on re
 
 ### Delivery limits
 
-- Retries, request timeout, queue size, drop policy and shutdown cap come from the `@doclight/core` flusher config; retries reuse the same batch, so event IDs are preserved. Delivery never throws into application code; failures are counted in `getStats()` and logged once without credentials.
-- `Retry-After` is parsed and capped at 30s, but `@doclight/core` 0.1.0's `TransportResult` cannot carry a retry delay, so it is only included in the failure reason; the flusher's own bounded backoff applies.
+- Retries, request timeout, queue size, drop policy and shutdown cap come from the `@promptsurface/core` flusher config; retries reuse the same batch, so event IDs are preserved. Delivery never throws into application code; failures are counted in `getStats()` and logged once without credentials.
+- `Retry-After` is parsed and capped at 30s, but `@promptsurface/core` 0.1.0's `TransportResult` cannot carry a retry delay, so it is only included in the failure reason; the flusher's own bounded backoff applies.
 - Partial acknowledgements (`accepted` and `rejected` both non-zero) are reported as a non-retryable failure of the whole batch because the core contract has no per-event result.
-- The backend's final endpoint, credential-bound brand and acknowledgement semantics are still being agreed (see sdk-core#4 and aeo-visibility#101); this package follows the contract in the installed `@doclight/core`.
+- The backend's final endpoint, credential-bound brand and acknowledgement semantics are still being agreed (see sdk-core#4 and aeo-visibility#101); this package follows the contract in the installed `@promptsurface/core`.
 
 ## Lifecycle hooks
 
-By default `createDoclight()` registers hooks once per process:
+By default `createPromptSurface()` registers hooks once per process:
 
 - **`beforeExit`**: calls `shutdown()` on all clients created with hooks enabled
 - **`SIGTERM` / `SIGINT`**: `await shutdown()` on all clients, then re-delivers the signal via `process.kill(process.pid, signal)` so the process still exits normally
@@ -91,24 +95,24 @@ Pass `lifecycleHooks: false` to opt out (recommended in tests).
 ## Advanced
 
 ```ts
-import { HttpTransport, Doclight } from "@doclight/node"
+import { HttpTransport, PromptSurface } from "@promptsurface/node"
 
-const client = new Doclight({
+const client = new PromptSurface({
   apiKey: "...",
   projectId: "...",
-  sender: new HttpTransport({ apiKey: "...", endpoint: "https://ingest.doclight.app" }),
+  sender: new HttpTransport({ apiKey: "...", endpoint: "https://ingest.promptsurface.com" }),
 })
 ```
 
-All `@doclight/core` types and exports are re-exported from this package.
+All `@promptsurface/core` types and exports are re-exported from this package.
 
 ## Source and issues
 
-- Source: https://github.com/doclight-lab/sdk-node
-- Issues: https://github.com/doclight-lab/sdk-node/issues
+- Source: https://github.com/promptsurface/sdk-node
+- Issues: https://github.com/promptsurface/sdk-node/issues
 
 ---
 
-For MCP server instrumentation, see [@doclight/mcp](https://www.npmjs.com/package/@doclight/mcp).
+For MCP server instrumentation, see [@promptsurface/mcp](https://www.npmjs.com/package/@promptsurface/mcp).
 
-[Full documentation →](https://doclight.app/docs)
+[Full documentation →](https://promptsurface.com/docs)
